@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KobriSH: SSH, SFTP and terminal</title>
+  <meta name="description" content="KobriSH connects to your servers over SSH and puts their files, a terminal and their health in one window. For Android, Linux, Windows and macOS.">
+  <meta property="og:title" content="KobriSH">
+  <meta property="og:description" content="KobriSH connects to your servers over SSH and puts their files, a terminal and their health in one window. For Android, Linux, Windows and macOS.">
+  <meta property="og:image" content="https://kobri-sh.github.io/images/desktop.jpg">
+  <link rel="alternate" hreflang="en" href="https://kobri-sh.github.io/">
+  <link rel="alternate" hreflang="ar" href="https://kobri-sh.github.io/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://kobri-sh.github.io/">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <style>
+    :root {
+      --teal: #16998a;
+      --teal-dark: #0e5f55;
+      --paper: #ffffff;
+      --edge: #d5e3e0;
+      --ink: #22312f;
+      --soft: #52635f;
+      --folder: #ffd24d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--ink);
+      background: #eef3f2 linear-gradient(#2fb5a3 0, var(--teal) 260px, var(--teal-dark) 560px, #eef3f2 560px) no-repeat;
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    body:lang(ar) { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; line-height: 1.8; }
+    main { max-width: 860px; margin: 0 auto; padding: 20px 16px 40px; }
+    a { color: var(--teal-dark); }
+    a:focus-visible { outline: 3px solid var(--folder); outline-offset: 3px; }
+    nav.langs { display: flex; justify-content: center; gap: 6px; margin: 0 0 18px; }
+    nav.langs a {
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    nav.langs a[aria-current] { background: #fff; color: var(--teal-dark); font-weight: bold; }
+    header { text-align: center; color: #fff; }
+    header img.logo { width: 120px; height: 120px; filter: drop-shadow(0 8px 14px rgba(0, 40, 35, 0.35)); }
+    h1 { margin: 8px 0 0; font-size: 2.7rem; line-height: 1.2; }
+    .tagline { margin: 6px 0 18px; font-size: 1.2rem; }
+    .get { margin: 0 0 26px; }
+    .soon {
+      display: inline-block;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: var(--folder);
+      color: #2d2a12;
+      font-weight: bold;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--edge);
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(10, 60, 52, 0.10);
+      padding: 24px;
+      margin: 0 0 22px;
+    }
+    .shot { display: block; width: 100%; height: auto; border: 1px solid var(--edge); border-radius: 12px; }
+    .banner { margin-bottom: 18px; }
+    h2 { margin: 0 0 14px; font-size: 1.35rem; }
+    p { margin: 0 0 12px; }
+    ul.features { list-style: none; padding: 0; margin: 0; }
+    ul.features li { position: relative; padding: 0 0 10px; padding-inline-start: 30px; }
+    ul.features li::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 2px;
+      top: 0.55em;
+      width: 16px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--folder);
+      box-shadow: inset 0 3px 0 #efb02a;
+    }
+    .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .phones { max-width: 560px; margin: 0 auto; }
+    .phones .shot { border-radius: 20px; }
+    .links { text-align: center; }
+    .button {
+      display: inline-block;
+      margin: 6px;
+      padding: 11px 26px;
+      border-radius: 999px;
+      border: 2px solid var(--teal-dark);
+      background: var(--teal-dark);
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .button:hover { background: #0a4a42; }
+    .button.light { background: #fff; color: var(--teal-dark); }
+    .button.light:hover { background: #e6f4f1; }
+    footer { text-align: center; color: var(--soft); font-size: 0.9rem; }
+    footer p { margin: 0 0 4px; }
+    @media (max-width: 600px) {
+      h1 { font-size: 2.2rem; }
+      .card { padding: 18px 16px; }
+      .computers { grid-template-columns: 1fr; }
+      .phones { gap: 10px; }
+      .phones .shot { border-radius: 12px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+<nav class="langs" aria-label="Languages">
+  <a href="index.html" hreflang="en" lang="en" aria-current="page">English</a>
+  <a href="ar/index.html" hreflang="ar" lang="ar">العربية</a>
+</nav>
+<header>
+  <img class="logo" src="images/logo.png" alt="" width="256" height="256">
+  <h1>KobriSH</h1>
+  <p class="tagline">Your servers, like folders on your computer</p>
+  <p class="get"><span class="soon">Coming soon to Google Play</span></p>
+</header>
+
+<section class="card">
+  <img class="shot banner" src="images/desktop.jpg" alt="A server&#x27;s files and a terminal side by side in one window" width="1440" height="900">
+  <p>KobriSH connects to your servers over SSH and puts their files, a terminal and their health in one place, on your phone and on your computer.</p>
+  <ul class="features">
+    <li><strong>Files:</strong> browse a server like a folder. Upload, download, rename, delete and edit. An interrupted transfer continues where it stopped.</li>
+    <li><strong>Terminal:</strong> terminals in tabs, next to the files. On a phone, a row above the keyboard has Esc, Ctrl, Alt and the arrows.</li>
+    <li><strong>Server health:</strong> disk, memory, CPU and latency at a glance. A dropped connection comes back by itself.</li>
+    <li><strong>Tunnels:</strong> reach a database or a site that only the server can see, with local, remote and SOCKS forwarding.</li>
+    <li><strong>Sync:</strong> the same servers, keys and settings on your computers and phone, through a server of yours or straight over Wi-Fi.</li>
+    <li><strong>Security:</strong> passwords and keys stay in an encrypted vault with one master password. Sync, and SSH with servers that support it, use post-quantum encryption.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>On your phone</h2>
+  <div class="shots phones">
+    <img class="shot" src="images/phone-files.jpg" alt="A server&#x27;s files and its state on a phone" width="600" height="1290" loading="lazy">
+    <img class="shot" src="images/phone-terminal.jpg" alt="A terminal with two tabs on a phone" width="600" height="1290" loading="lazy">
+  </div>
+</section>
+
+<section class="card">
+  <h2>On your computer</h2>
+  <div class="shots computers">
+    <img class="shot" src="images/home.jpg" alt="The home page with the open server and the recent ones" width="1280" height="800" loading="lazy">
+    <img class="shot" src="images/terminal.jpg" alt="A server&#x27;s files with the terminal below them" width="1280" height="800" loading="lazy">
+  </div>
+</section>
+
+<section class="card links">
+  <h2>Good to know</h2>
+  <p>No accounts, no ads and no tracking. What you save stays on your devices. On phones, sync between devices is part of KobriSH Pro, an in-app purchase; on computers it is free.</p>
+  <a class="button" href="privacy-policy.html">Privacy Policy</a>
+  <a class="button light" href="mailto:maemf.support@gmail.com">Contact</a>
+</section>
+
+<footer>
+  <p>&copy; 2026 KobriSH</p>
+  <p>Google Play is a trademark of Google LLC.</p>
+</footer>
+</main>
+</body>
+</html>
