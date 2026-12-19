@@ -8,6 +8,7 @@ does not publish folders that start with "_", so this one stays off the site.
 """
 import html
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,7 +20,27 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://kobri-sh.github.io/"
 # Fill these in once they exist; until then the page says "coming soon".
 PLAY = ""       # https://play.google.com/store/apps/details?id=app.kobrish
-DOWNLOADS = ""  # https://github.com/<owner>/kobrish/releases/latest
+# The release the download buttons point at: its tag on GitHub. Change it after
+# each release (the files must be there first); empty hides the downloads.
+RELEASE = "v1.0.0-beta-1"
+REPO = "https://github.com/kobri-sh/kobrish"
+
+
+def release():
+    """The release's name and its files' addresses, named as scripts/build.sh does."""
+    m = re.fullmatch(r"v([0-9.]+)-(b|beta-)([0-9]+)", RELEASE)
+    if not m:
+        sys.exit("RELEASE is not a release tag: " + RELEASE)
+    version, kind, build = m.groups()
+    beta = kind == "beta-"
+    pkg = version + ("-beta-" if beta else "-") + build  # of the .deb and .rpm
+    files = dict(windows="kobrish-%s-windows-setup.exe" % RELEASE,
+                 deb="kobrish_%s_amd64.deb" % pkg,
+                 rpm="kobrish-%s.x86_64.rpm" % pkg,
+                 tar="kobrish-%s-linux-amd64.tar.gz" % RELEASE,
+                 macos="kobrish-%s-macos.dmg" % RELEASE)
+    return version + (" Beta-" + build if beta else ""), {
+        k: "%s/releases/download/%s/%s" % (REPO, RELEASE, f) for k, f in files.items()}
 
 STYLE = """
     :root {
@@ -96,6 +117,21 @@ STYLE = """
     .phones { max-width: 560px; margin: 0 auto; }
     .phones .shot { border-radius: 20px; }
     .links { text-align: center; }
+    ul.systems { list-style: none; padding: 0; margin: 0 0 14px; }
+    ul.systems li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-top: 1px solid var(--edge);
+    }
+    ul.systems strong { display: block; }
+    ul.systems span { color: var(--soft); font-size: 0.95rem; }
+    ul.systems .button { margin: 0; flex: none; }
+    code { direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, "Noto Sans Mono", Consolas, monospace; }
+    .small { color: var(--soft); font-size: 0.92rem; }
+    .small a { color: var(--teal-dark); }
     .button {
       display: inline-block;
       margin: 6px;
@@ -199,8 +235,22 @@ def index(code):
 
     get = ['<a class="button light" href="%s">%s</a>' % (PLAY, t["getit"]) if PLAY
            else '<span class="soon">%s</span>' % t["soon"]]
-    if DOWNLOADS:
-        get.append('<a class="button light" href="%s">%s</a>' % (DOWNLOADS, t["download"]))
+    downloads = []
+    if RELEASE:
+        get.append('<a class="button light" href="#download">%s</a>' % t["download"])
+        name, files = release()
+        downloads = ['<section class="card" id="download">',
+                     '  <h2>%s</h2>' % t["dltitle"],
+                     '  <p>%s</p>' % t["dlversion"] % name,
+                     '  <ul class="systems">']
+        for key, system, how in t["systems"]:
+            downloads.append('    <li><div><strong>%s</strong> <span>%s</span></div> '
+                             '<a class="button" href="%s" aria-label="%s">%s</a></li>' % (
+                                 system, how, files[key], a(t["dlbutton"] + ": " + system), t["dlbutton"]))
+        downloads += ['  </ul>',
+                      '  <p class="small">%s</p>' % t["dlwarning"],
+                      '  <p class="small"><a href="%s/releases">%s</a></p>' % (REPO, t["dlall"]),
+                      '</section>', '']
 
     out = head(code, "index.html", t["title"], t["desc"], STYLE) + ['<main>'] + langs_nav(code, "index.html")
     out += ['<header>',
@@ -226,8 +276,9 @@ def index(code):
             '  <div class="shots computers">',
             '    ' + shot("home", t["computeralts"][0], 1280, 800),
             '    ' + shot("terminal", t["computeralts"][1], 1280, 800),
-            '  </div>', '</section>', '',
-            '<section class="card links">',
+            '  </div>', '</section>', '']
+    out += downloads
+    out += ['<section class="card links">',
             '  <h2>%s</h2>' % t["knowtitle"],
             '  <p>%s</p>' % t["know"],
             '  <a class="button" href="privacy-policy.html">%s</a>' % t["privacy"],
