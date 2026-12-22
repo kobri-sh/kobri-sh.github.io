@@ -51,7 +51,7 @@
 
 <h2>3. What is stored on your device</h2>
 <p>KobriSH saves what you enter so that you can use it again: servers (addresses, user names, passwords), SSH keys, tunnels, favorites, the list of recent transfers, the identities of servers you trusted, and your settings.</p>
-<p>This is kept in a vault file on your device, encrypted with your master password. We never receive that password and cannot recover it. Your choice of language and theme is kept outside the vault, so the app can use it before you unlock it. On phones, so is a small encrypted file that records the use of KobriSH Pro.</p>
+<p>This is kept in a vault file on your device, encrypted with your master password. We never receive that password and cannot recover it. Your choice of language and theme is kept outside the vault, so the app can use it before you unlock it. On phones, so is a small encrypted file that records the use of KobriSH Pro. If you turn on fingerprint unlock, the key of the vault is kept too, encrypted by your phone's secure hardware so that it opens only with your fingerprint. The app never receives your fingerprint.</p>
 
 <h2>4. When information leaves your device</h2>
 <p>The app sends information only for the things you use:</p>
@@ -68,6 +68,7 @@
 <ul>
   <li><b>Internet and network state:</b> to connect to your servers, and to use less data on metered networks.</li>
   <li><b>All files access (storage):</b> only if you open the Local page, to show your phone's files and to upload and download them. It is optional, and the app does not send your files anywhere unless you upload them.</li>
+  <li><b>Biometrics:</b> only if you turn on fingerprint unlock. Android checks the fingerprint and tells the app only whether it matched.</li>
   <li><b>Google Play billing:</b> to buy KobriSH Pro.</li>
 </ul>
 
