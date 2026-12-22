@@ -48,7 +48,7 @@ EN = dict(
     policy=dict(
         title="KobriSH - Privacy Policy",
         h1="Privacy Policy – KobriSH",
-        date="Effective date: December 19, 2026",
+        date="Effective date: December 22, 2026",
         short="<b>In short:</b> KobriSH has no accounts, no ads and no tracking, and we run no server that receives your data. What you save stays encrypted on your devices and goes only where you send it.",
         sections=[
             ("1. Introduction",
@@ -135,7 +135,7 @@ AR = dict(
     policy=dict(
         title="KobriSH - سياسة الخصوصية",
         h1="سياسة الخصوصية – KobriSH",
-        date="تاريخ السريان: 19 ديسمبر 2026",
+        date="تاريخ السريان: 22 ديسمبر 2026",
         short="<b>باختصار:</b> ليس في KobriSH حسابات ولا إعلانات ولا تتبّع، وليس لدينا خادم يستقبل بياناتك. ما تحفظه يبقى مشفّرًا على أجهزتك، ولا يذهب إلا إلى حيث ترسله أنت.",
         sections=[
             ("1. مقدمة",
