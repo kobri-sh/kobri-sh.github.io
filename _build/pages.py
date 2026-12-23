@@ -22,7 +22,9 @@ SITE = "https://kobri-sh.github.io/"
 PLAY = ""       # https://play.google.com/store/apps/details?id=app.kobrish
 # The release the download buttons point at: its tag on GitHub. Change it after
 # each release (the files must be there first); empty hides the downloads.
-RELEASE = "v1.0.0-beta-1"
+RELEASE = "v1.0.0-beta-2"
+# The Mac build can come later than the others: until then the release its button points at, else empty.
+MAC_RELEASE = "v1.0.0-beta-1"
 REPO = "https://github.com/kobri-sh/kobrish"
 
 
@@ -39,8 +41,10 @@ def release():
                  rpm="kobrish-%s.x86_64.rpm" % pkg,
                  tar="kobrish-%s-linux-amd64.tar.gz" % RELEASE,
                  macos="kobrish-%s-macos.dmg" % RELEASE)
-    return version + (" Beta-" + build if beta else ""), {
-        k: "%s/releases/download/%s/%s" % (REPO, RELEASE, f) for k, f in files.items()}
+    urls = {k: "%s/releases/download/%s/%s" % (REPO, RELEASE, f) for k, f in files.items()}
+    if MAC_RELEASE:
+        urls["macos"] = urls["macos"].replace(RELEASE, MAC_RELEASE)
+    return version + (" Beta-" + build if beta else ""), urls
 
 STYLE = """
     :root {
