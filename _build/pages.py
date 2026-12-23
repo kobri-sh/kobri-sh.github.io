@@ -22,7 +22,7 @@ SITE = "https://kobri-sh.github.io/"
 PLAY = ""       # https://play.google.com/store/apps/details?id=app.kobrish
 # The release the download buttons point at: its tag on GitHub. Change it after
 # each release (the files must be there first); empty hides the downloads.
-RELEASE = "v1.0.0-beta-2"
+RELEASE = "v1.0.0-beta-3"
 # The Mac build can come later than the others: until then the release its button points at, else empty.
 MAC_RELEASE = "v1.0.0-beta-1"
 REPO = "https://github.com/kobri-sh/kobrish"
