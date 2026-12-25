@@ -24,7 +24,7 @@ PLAY = ""       # https://play.google.com/store/apps/details?id=app.kobrish
 # each release (the files must be there first); empty hides the downloads.
 RELEASE = "v1.0.0-beta-5"
 # The Mac build can come later than the others: until then the release its button points at, else empty.
-MAC_RELEASE = "v1.0.0-beta-1"
+MAC_RELEASE = ""
 REPO = "https://github.com/kobri-sh/kobrish"
 
 
