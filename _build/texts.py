@@ -29,7 +29,7 @@ EN = dict(
     banneralt="A server's files and a terminal side by side in one window",
     intro="KobriSH connects to your servers over SSH and puts their files, a terminal and their health in one place, on your phone and on your computer.",
     features=[
-        ("Files:", "browse a server like a folder. Upload, download, rename, delete and edit. An interrupted transfer continues where it stopped."),
+        ("Files:", "browse a server like a folder. Upload, download, copy, cut and paste, also between two servers, rename, delete and edit. An interrupted transfer continues where it stopped."),
         ("Terminal:", "terminals in tabs, next to the files. On a phone, a row above the keyboard has Esc, Ctrl, Alt and the arrows."),
         ("Server health:", "disk, memory, CPU and latency at a glance. A dropped connection comes back by itself, with your files and terminals where they were."),
         ("Services:", "see what runs or failed on a Linux server, start, stop or restart it, and read its log."),
@@ -49,7 +49,7 @@ EN = dict(
     policy=dict(
         title="KobriSH - Privacy Policy",
         h1="Privacy Policy – KobriSH",
-        date="Effective date: December 22, 2026",
+        date="Effective date: December 27, 2026",
         short="<b>In short:</b> KobriSH has no accounts, no ads and no tracking, and we run no server that receives your data. What you save stays encrypted on your devices and goes only where you send it.",
         sections=[
             ("1. Introduction",
@@ -58,7 +58,7 @@ EN = dict(
              "We do not collect any personal information through the app. It has no accounts, no advertising, no analytics and no crash reporting of our own, and it does not use an advertising ID."),
             ("3. What is stored on your device",
              "KobriSH saves what you enter so that you can use it again: servers (addresses, user names, passwords), SSH keys, tunnels, favorites, the list of recent transfers, the identities of servers you trusted, and your settings.",
-             "This is kept in a vault file on your device, encrypted with your master password. We never receive that password and cannot recover it. Your choice of language and theme is kept outside the vault, so the app can use it before you unlock it. On phones, so is a small encrypted file that records the use of KobriSH Pro. If you turn on fingerprint unlock, the key of the vault is kept too, encrypted by your phone's secure hardware so that it opens only with your fingerprint. The app never receives your fingerprint."),
+             "This is kept in a vault file on your device, encrypted with your master password. We never receive that password and cannot recover it. Your choice of language and theme, and on computers the size of the window, are kept outside the vault, so the app can use them before you unlock it. On phones, so is a small encrypted file that records the use of KobriSH Pro. If you turn on fingerprint unlock, the key of the vault is kept too, encrypted by your phone's secure hardware so that it opens only with your fingerprint. The app never receives your fingerprint."),
             ("4. When information leaves your device",
              "The app sends information only for the things you use:",
              ["<b>Your servers.</b> When you connect, your login details, commands and files go to the server you chose, over an encrypted SSH connection. Whoever runs that server can handle them under their own rules.",
@@ -79,7 +79,7 @@ EN = dict(
             ("8. Sharing and selling",
              "We do not sell or share your personal information."),
             ("9. Keeping and deleting your data",
-             "Your data stays until you delete it. “Reset KobriSH?” in Settings > About deletes everything the app keeps on that device, except the Pro record on phones. On Android, uninstalling the app deletes all of its data on the phone. On computers, uninstalling can leave the data folder, so reset the app first if you want it gone.",
+             "Your data stays until you delete it. “Reset app” in Settings > About deletes everything the app keeps on that device, except the Pro record on phones. On Android, uninstalling the app deletes all of its data on the phone. On computers, uninstalling can leave the data folder, so reset the app first if you want it gone.",
              "Files you downloaded, and a sync file on your own server, are yours to delete."),
             ("10. If you write to us",
              "If you email us, we use your address and message only to answer you. You can ask us to delete them."),
@@ -117,7 +117,7 @@ AR = dict(
     banneralt="ملفات الخادم والطرفية جنبًا إلى جنب في نافذة واحدة",
     intro="يتصل KobriSH بخوادمك عبر SSH، ويضع ملفاتها والطرفية وحالتها في مكان واحد، على هاتفك وعلى حاسوبك.",
     features=[
-        ("الملفات:", "تصفّح الخادم كأنه مجلد. ارفع ونزّل وأعد التسمية واحذف وعدّل. والنقل الذي انقطع يُكمل من حيث توقف."),
+        ("الملفات:", "تصفّح الخادم كأنه مجلد. ارفع ونزّل، وانسخ وقص والصق حتى بين خادمين، وأعد التسمية واحذف وعدّل. والنقل الذي انقطع يُكمل من حيث توقف."),
         ("الطرفية:", "طرفيات في تبويبات بجانب الملفات. وعلى الهاتف، فوق لوحة المفاتيح صف فيه Esc وCtrl وAlt والأسهم."),
         ("حالة الخادم:", "القرص والذاكرة والمعالج وزمن الاستجابة في لمحة. والاتصال الذي ينقطع يعود وحده، وتبقى ملفاتك وطرفياتك في مكانها."),
         ("الخدمات:", "اعرف ما يعمل وما تعطّل على خادم لينكس، وشغّله أو أوقفه أو أعد تشغيله، واقرأ سجله."),
@@ -137,7 +137,7 @@ AR = dict(
     policy=dict(
         title="KobriSH - سياسة الخصوصية",
         h1="سياسة الخصوصية – KobriSH",
-        date="تاريخ السريان: 22 ديسمبر 2026",
+        date="تاريخ السريان: 27 ديسمبر 2026",
         short="<b>باختصار:</b> ليس في KobriSH حسابات ولا إعلانات ولا تتبّع، وليس لدينا خادم يستقبل بياناتك. ما تحفظه يبقى مشفّرًا على أجهزتك، ولا يذهب إلا إلى حيث ترسله أنت.",
         sections=[
             ("1. مقدمة",
@@ -146,7 +146,7 @@ AR = dict(
              "لا نجمع أي معلومات شخصية من خلال التطبيق. فليس فيه حسابات ولا إعلانات ولا تحليلات ولا تقارير أعطال خاصة بنا، ولا يستخدم معرّف الإعلانات."),
             ("3. ما يُحفظ على جهازك",
              "يحفظ KobriSH ما تُدخله لتستخدمه مرة أخرى: الخوادم (العناوين وأسماء المستخدمين وكلمات المرور)، ومفاتيح SSH، والأنفاق، والمفضلة، وقائمة عمليات النقل الأخيرة، وهويات الخوادم التي وثقت بها، وإعداداتك.",
-             "يُحفظ ذلك في ملف خزنة على جهازك، مشفّر بكلمة مرورك الرئيسية. لا تصل إلينا هذه الكلمة أبدًا ولا يمكننا استعادتها. أما اختيارك للغة والمظهر فيُحفظ خارج الخزنة، ليستخدمه التطبيق قبل فتحها. وعلى الهاتف يُحفظ خارجها أيضًا ملف صغير مشفّر يسجّل استخدام KobriSH Pro. وإذا شغّلت الفتح بالبصمة يُحفظ مفتاح الخزنة أيضًا، مشفّرًا بعتاد هاتفك الآمن فلا يُفتح إلا ببصمتك. ولا تصل بصمتك إلى التطبيق أبدًا."),
+             "يُحفظ ذلك في ملف خزنة على جهازك، مشفّر بكلمة مرورك الرئيسية. لا تصل إلينا هذه الكلمة أبدًا ولا يمكننا استعادتها. أما اختيارك للغة والمظهر، ومقاس النافذة على الحاسوب، فتُحفظ خارج الخزنة، ليستخدمها التطبيق قبل فتحها. وعلى الهاتف يُحفظ خارجها أيضًا ملف صغير مشفّر يسجّل استخدام KobriSH Pro. وإذا شغّلت الفتح بالبصمة يُحفظ مفتاح الخزنة أيضًا، مشفّرًا بعتاد هاتفك الآمن فلا يُفتح إلا ببصمتك. ولا تصل بصمتك إلى التطبيق أبدًا."),
             ("4. متى تخرج المعلومات من جهازك",
              "لا يرسل التطبيق معلومات إلا لما تستخدمه:",
              ["<b>خوادمك.</b> عند الاتصال، تذهب بيانات الدخول والأوامر والملفات إلى الخادم الذي اخترته، عبر اتصال SSH مشفّر. ويتعامل معها من يدير ذلك الخادم وفق قواعده.",
@@ -167,7 +167,7 @@ AR = dict(
             ("8. المشاركة والبيع",
              "لا نبيع معلوماتك الشخصية ولا نشاركها."),
             ("9. الاحتفاظ ببياناتك وحذفها",
-             "تبقى بياناتك إلى أن تحذفها. «إعادة ضبط KobriSH؟» في الإعدادات > حول يحذف كل ما يحفظه التطبيق على ذلك الجهاز، ما عدا سجل Pro على الهاتف. وعلى أندرويد، إلغاء تثبيت التطبيق يحذف كل بياناته من الهاتف. أما على الحاسوب فقد يبقى مجلد البيانات بعد إلغاء التثبيت، فأعد ضبط التطبيق أولًا إن أردت حذفه.",
+             "تبقى بياناتك إلى أن تحذفها. «إعادة ضبط التطبيق» في الإعدادات > حول يحذف كل ما يحفظه التطبيق على ذلك الجهاز، ما عدا سجل Pro على الهاتف. وعلى أندرويد، إلغاء تثبيت التطبيق يحذف كل بياناته من الهاتف. أما على الحاسوب فقد يبقى مجلد البيانات بعد إلغاء التثبيت، فأعد ضبط التطبيق أولًا إن أردت حذفه.",
              "أما الملفات التي نزّلتها، وملف المزامنة على خادمك، فحذفها بيدك."),
             ("10. إذا راسلتنا",
              "إذا أرسلت إلينا بريدًا، نستخدم عنوانك ورسالتك للرد عليك فقط. ويمكنك أن تطلب حذفهما."),
