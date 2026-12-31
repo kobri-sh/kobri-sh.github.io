@@ -31,8 +31,8 @@ EN = dict(
     features=[
         ("Files:", "browse a server like a folder. Upload, download, copy, cut and paste, also between two servers, rename, delete and edit. An interrupted transfer continues where it stopped."),
         ("Terminal:", "terminals in tabs, next to the files. On a phone, a row above the keyboard has Esc, Ctrl, Alt and the arrows."),
-        ("Many servers:", "sort them into categories, add them from a CSV file, and upload files or run a command on many together."),
-        ("Server health:", "disk, memory, CPU and latency at a glance. A dropped connection comes back by itself, with your files and terminals where they were."),
+        ("Many servers:", "sort them into categories, add them from a CSV file or export them to one, and upload files or run a command on many together."),
+        ("Server health:", "disk, memory, CPU and latency at a glance. A dropped connection comes back by itself, with your files and terminals where they were. And if a server can't be reached, a ping and a check of the connection show where the fault is."),
         ("Services:", "see what runs or failed on a Linux server, start, stop or restart it, and read its log."),
         ("Tunnels:", "reach a database or a site that only the server can see, with local, remote and SOCKS forwarding. Servers in a closed network can be reached through a gateway, another server of yours."),
         ("Sync:", "the same servers, keys and settings on your computers and phone, through a server of yours or straight over Wi-Fi."),
@@ -50,7 +50,7 @@ EN = dict(
     policy=dict(
         title="KobriSH - Privacy Policy",
         h1="Privacy Policy – KobriSH",
-        date="Effective date: December 29, 2026",
+        date="Effective date: December 31, 2026",
         short="<b>In short:</b> KobriSH has no accounts, no ads and no tracking, and we run no server that receives your data. What you save stays encrypted on your devices and goes only where you send it.",
         sections=[
             ("1. Introduction",
@@ -65,6 +65,8 @@ EN = dict(
              "The app sends information only for the things you use:",
              ["<b>Your servers.</b> When you connect, your login details, commands and files go to the server you chose, over an encrypted SSH connection. Whoever runs that server can handle them under their own rules.",
               "<b>Tunnels.</b> Traffic you send through a tunnel goes to the address you set.",
+              "<b>Ping and connection check.</b> When you ask for one, the app sends a few test messages to that server's address. They contain nothing about you.",
+              "<b>A list you export.</b> A CSV file you export holds the names, addresses, ports, user names and categories of the servers you chose, without passwords or keys. It is not encrypted, and goes only where you save it.",
               "<b>Sync through your server.</b> If you turn it on, an encrypted file with your servers, keys and settings is kept on a server you choose. Only your devices have its key.",
               "<b>Sync over Wi-Fi.</b> Your devices talk to each other directly, encrypted. While you add a device, its name is visible on the local network so that the other device can find it.",
               "<b>Purchases.</b> On Android, KobriSH Pro is bought through Google Play. Google handles the payment; we never see your card details. The app asks Google Play only for the prices and whether Pro was bought.",
@@ -122,8 +124,8 @@ AR = dict(
     features=[
         ("الملفات:", "تصفّح الخادم كأنه مجلد. ارفع ونزّل، وانسخ وقص والصق حتى بين خادمين، وأعد التسمية واحذف وعدّل. والنقل الذي انقطع يُكمل من حيث توقف."),
         ("الطرفية:", "طرفيات في تبويبات بجانب الملفات. وعلى الهاتف، فوق لوحة المفاتيح صف فيه Esc وCtrl وAlt والأسهم."),
-        ("خوادم كثيرة:", "رتّبها في تصنيفات، وأضفها من ملف CSV، وارفع ملفات أو نفّذ أمرًا على كثير منها معًا."),
-        ("حالة الخادم:", "القرص والذاكرة والمعالج وزمن الاستجابة في لمحة. والاتصال الذي ينقطع يعود وحده، وتبقى ملفاتك وطرفياتك في مكانها."),
+        ("خوادم كثيرة:", "رتّبها في تصنيفات، وأضفها من ملف CSV أو صدّرها إليه، وارفع ملفات أو نفّذ أمرًا على كثير منها معًا."),
+        ("حالة الخادم:", "القرص والذاكرة والمعالج وزمن الاستجابة في لمحة. والاتصال الذي ينقطع يعود وحده، وتبقى ملفاتك وطرفياتك في مكانها. وإن تعذّر الوصول إلى خادم، فاختبار Ping وفحص الاتصال يبيّنان موضع الخلل."),
         ("الخدمات:", "اعرف ما يعمل وما تعطّل على خادم لينكس، وشغّله أو أوقفه أو أعد تشغيله، واقرأ سجله."),
         ("الأنفاق:", "الوصول إلى قاعدة بيانات أو موقع لا يراه إلا الخادم، بتوجيه محلي وبعيد وSOCKS. ويمكن الاتصال بخوادم شبكة مغلقة عن طريق وسيط، وهو خادم آخر من خوادمك."),
         ("المزامنة:", "الخوادم والمفاتيح والإعدادات نفسها على حواسيبك وهاتفك، عبر خادم من خوادمك أو مباشرة عبر Wi-Fi."),
@@ -141,7 +143,7 @@ AR = dict(
     policy=dict(
         title="KobriSH - سياسة الخصوصية",
         h1="سياسة الخصوصية – KobriSH",
-        date="تاريخ السريان: 29 ديسمبر 2026",
+        date="تاريخ السريان: 31 ديسمبر 2026",
         short="<b>باختصار:</b> ليس في KobriSH حسابات ولا إعلانات ولا تتبّع، وليس لدينا خادم يستقبل بياناتك. ما تحفظه يبقى مشفّرًا على أجهزتك، ولا يذهب إلا إلى حيث ترسله أنت.",
         sections=[
             ("1. مقدمة",
@@ -156,6 +158,8 @@ AR = dict(
              "لا يرسل التطبيق معلومات إلا لما تستخدمه:",
              ["<b>خوادمك.</b> عند الاتصال، تذهب بيانات الدخول والأوامر والملفات إلى الخادم الذي اخترته، عبر اتصال SSH مشفّر. ويتعامل معها من يدير ذلك الخادم وفق قواعده.",
               "<b>الأنفاق.</b> ما ترسله عبر نفق يذهب إلى العنوان الذي حددته.",
+              "<b>‏Ping وفحص الاتصال.</b> عندما تطلب أحدهما، يرسل التطبيق بضع رسائل اختبار إلى عنوان ذلك الخادم، وليس فيها شيء عنك.",
+              "<b>قائمة تصدّرها.</b> ملف CSV الذي تصدّره فيه أسماء الخوادم التي اخترتها وعناوينها ومنافذها وأسماء المستخدمين والتصنيفات، بلا كلمات مرور ولا مفاتيح. وهو غير مشفّر، ولا يذهب إلا إلى حيث تحفظه.",
               "<b>المزامنة عبر خادمك.</b> إذا فعّلتها، يُحفظ ملف مشفّر فيه خوادمك ومفاتيحك وإعداداتك على خادم تختاره. ومفتاح هذا الملف على أجهزتك وحدها.",
               "<b>المزامنة عبر Wi-Fi.</b> تتواصل أجهزتك مباشرة فيما بينها باتصال مشفّر. وأثناء إضافة جهاز، يظهر اسمه على الشبكة المحلية ليجده الجهاز الآخر.",
               "<b>المشتريات.</b> على أندرويد يُشترى KobriSH Pro عبر Google Play. تتولى Google الدفع، ولا نرى بيانات بطاقتك أبدًا. ولا يسأل التطبيق Google Play إلا عن الأسعار وهل اشتُري Pro.",
